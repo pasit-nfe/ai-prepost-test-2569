@@ -1,0 +1,70 @@
+:root {
+  --primary-blue: #1e88e5;
+  --pastel-blue: #e3f2fd;
+  --sky-accent: #42a5f5;
+}
+
+body {
+  font-family: 'Sarabun', 'Prompt', sans-serif;
+  background: linear-gradient(180deg, #eef6ff 0%, #f8fbff 100%);
+  color: #1f2937;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .btn, .badge {
+  font-family: 'Prompt', 'Sarabun', sans-serif;
+}
+
+.header-card {
+  background: linear-gradient(135deg, #1565c0 0%, #42a5f5 100%);
+  padding: 2rem 1.5rem;
+  border-radius: 1.25rem;
+}
+
+.mode-card {
+  background-color: #f8fbff;
+  border-color: #cfe2ff !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mode-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(30, 136, 229, 0.08);
+}
+
+.question-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.choice-label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #dbeafe;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background-color: #f8fbff;
+  margin-bottom: 0.5rem;
+}
+
+.choice-label:hover {
+  background-color: #e3f2fd;
+  border-color: #64b5f6;
+}
+
+.choice-input:checked + .choice-label {
+  background-color: #dbeafe;
+  border-color: #1e88e5;
+  font-weight: 600;
+  color: #0d47a1;
+}
+
+.choice-input {
+  display: none;
+}
