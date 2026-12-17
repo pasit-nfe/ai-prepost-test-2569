@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แบบประเมินความพึงพอใจ | โครงการทักษะดิจิทัลและ AI ภาคเรียนที่ 2/2569</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background: linear-gradient(180deg, #eef6ff 0%, #f8fbff 100%);
+      color: #1f2937;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, .btn, .badge, .section-title {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+    }
+    .header-card {
+      background: linear-gradient(135deg, #1565c0 0%, #42a5f5 100%);
+      padding: 2rem 1.5rem;
+      border-radius: 1.25rem;
+    }
+    .section-title {
+      color: #1565c0;
+      border-left: 4px solid #1e88e5;
+      padding-left: 0.75rem;
+      font-weight: 600;
+    }
+    .group-header {
+      background-color: #e3f2fd;
+      color: #0d47a1;
+      font-weight: 600;
+      padding: 0.65rem 1rem;
+      border-radius: 0.75rem;
+      margin-top: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .rating-item {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.85rem;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.6rem;
+    }
+    .rating-options {
+      display: flex;
+      gap: 0.4rem;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+    }
+    .rating-input {
+      display: none;
+    }
+    .rating-label {
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background-color: #f8fafc;
+      color: #475569;
+    }
+    .rating-label:hover {
+      border-color: #1e88e5;
+      background-color: #e3f2fd;
+      color: #0d47a1;
+    }
+    .rating-input:checked + .rating-label {
+      background-color: #1e88e5;
+      border-color: #1e88e5;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(30, 136, 229, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4" style="max-width: 900px;">
+    <!-- Header -->
+    <div class="header-card text-center text-white mb-4 shadow-sm">
+      <div class="badge bg-light text-primary rounded-pill px-3 py-2 mb-2 fw-semibold">
+        <i class="fa-solid fa-star me-1"></i> ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอธัญบุรี
+      </div>
+      <h1 class="h4 fw-bold mb-1">แบบประเมินความพึงพอใจ</h1>
+      <p class="mb-1 fw-medium">โครงการเสริมสร้างทักษะเทคโนโลยีดิจิทัลและปัญญาประดิษฐ์ (AI) ภาคเรียนที่ 2 ปีการศึกษา 2569</p>
+      <small class="opacity-75">
+        วันที่ 20 ธันวาคม พ.ศ. 2569 ณ โรงเรียนมัธยมนครรังสิต ตำบลประชาธิปัตย์ อำเภอธัญบุรี จังหวัดปทุมธานี
+      </small>
+    </div>
+
+    <div class="alert alert-info rounded-4 small border-0 shadow-sm mb-4">
+      <strong>คำชี้แจง:</strong> แบบประเมินนี้จัดทำขึ้นเพื่อรวบรวมข้อมูลความคิดเห็นและความพึงพอใจของผู้เข้าร่วมโครงการ เพื่อนำไปใช้เป็นแนวทางในการปรับปรุงและพัฒนาการจัดกิจกรรมในครั้งต่อไป กรุณาเลือกคำตอบที่ตรงกับข้อมูลและความคิดเห็นของท่านมากที่สุด
+    </div>
+
+    <form id="surveyForm">
+      <!-- ตอนที่ 1 -->
+      <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-body p-4">
+          <h2 class="h5 section-title mb-3">ตอนที่ 1: ข้อมูลทั่วไปของผู้ตอบแบบประเมิน</h2>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold d-block">1. เพศ <span class="text-danger">*</span></label>
+            <div class="d-flex flex-wrap gap-3">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="gender" id="g1" value="ชาย" required />
+                <label class="form-check-label" for="g1">ชาย</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="gender" id="g2" value="หญิง" />
+                <label class="form-check-label" for="g2">หญิง</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="gender" id="g3" value="ไม่ระบุ" />
+                <label class="form-check-label" for="g3">ไม่ระบุ</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold d-block">2. ช่วงอายุ <span class="text-danger">*</span></label>
+            <div class="d-flex flex-wrap gap-3">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="ageRange" id="a1" value="ต่ำกว่า 20 ปี" required />
+                <label class="form-check-label" for="a1">ต่ำกว่า 20 ปี</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="ageRange" id="a2" value="20 – 30 ปี" />
+                <label class="form-check-label" for="a2">20 – 30 ปี</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="ageRange" id="a3" value="31 – 40 ปี" />
+                <label class="form-check-label" for="a3">31 – 40 ปี</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="ageRange" id="a4" value="41 – 50 ปี" />
+                <label class="form-check-label" for="a4">41 – 50 ปี</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="ageRange" id="a5" value="51 ปีขึ้นไป" />
+                <label class="form-check-label" for="a5">51 ปีขึ้นไป</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-1">
+            <label class="form-label fw-semibold d-block">3. ระดับการศึกษาที่กำลังศึกษาอยู่ <span class="text-danger">*</span></label>
+            <div class="d-flex flex-wrap gap-3">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="education" id="e1" value="ประถมศึกษา" required />
+                <label class="form-check-label" for="e1">ประถมศึกษา</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="education" id="e2" value="มัธยมศึกษาตอนต้น" />
+                <label class="form-check-label" for="e2">มัธยมศึกษาตอนต้น</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="education" id="e3" value="มัธยมศึกษาตอนปลาย" />
+                <label class="form-check-label" for="e3">มัธยมศึกษาตอนปลาย</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ตอนที่ 2 -->
+      <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-body p-4">
+          <h2 class="h5 section-title mb-2">ตอนที่ 2: ระดับความพึงพอใจในการเข้าร่วมโครงการ</h2>
+          <p class="small text-muted mb-3">
+            <strong>เกณฑ์การให้คะแนน:</strong>
+            5 = พึงพอใจมากที่สุด | 4 = พึงพอใจมาก | 3 = พึงพอใจปานกลาง | 2 = พึงพอใจน้อย | 1 = พึงพอใจน้อยที่สุด
+          </p>
+
+          <div id="ratingContainer"></div>
+        </div>
+      </div>
+
+      <!-- ตอนที่ 3 -->
+      <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-body p-4">
+          <h2 class="h5 section-title mb-3">ตอนที่ 3: ข้อเสนอแนะเพิ่มเติม</h2>
+          <div class="mb-3">
+            <label for="impression" class="form-label fw-semibold">1. สิ่งที่ท่านประทับใจมากที่สุดในการเข้าร่วมโครงการครั้งนี้:</label>
+            <textarea class="form-control rounded-3" id="impression" rows="3" placeholder="กรอกความคิดเห็นของท่าน..."></textarea>
+          </div>
+          <div class="mb-1">
+            <label for="suggestion" class="form-label fw-semibold">2. ปัญหา อุปสรรค หรือข้อเสนอแนะเพื่อการปรับปรุงในครั้งต่อไป:</label>
+            <textarea class="form-control rounded-3" id="suggestion" rows="3" placeholder="กรอกข้อเสนอแนะของท่าน..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mb-4">
+        <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">
+          <i class="fa-solid fa-paper-plane me-2"></i>ส่งแบบประเมินความพึงพอใจ
+        </button>
+        <div class="mt-3">
+          <a href="index.html" class="text-decoration-none small text-secondary">
+            <i class="fa-solid fa-arrow-left me-1"></i> กลับไปหน้าแบบทดสอบก่อนเรียน/หลังเรียน
+          </a>
+        </div>
+      </div>
+    </form>
+
+    <footer class="text-center text-muted small">
+      ขอขอบคุณสำหรับความคิดเห็น | ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอธัญบุรี
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    // หากมี URL ของ Google Apps Script Web App ให้นำมาวางใส่ในเครื่องหมายคำพูดด้านล่าง
+    // (ถ้าปล่อยว่าง ระบบจะบันทึกชั่วคราวใน localStorage เพื่อทดสอบก่อนได้)
+    const SURVEY_API_URL = "";
+
+    const surveyGroups = [
+      {
+        title: "ด้านที่ 1: เนื้อหาและการจัดกิจกรรม",
+        items: [
+          { id: 1, text: "1. เนื้อหาการสมัครและใช้งานจดหมายอิเล็กทรอนิกส์ (E-mail) มีความชัดเจน เข้าใจง่าย" },
+          { id: 2, text: "2. เนื้อหาการสมัครและใช้งานระบบ AI Passport มีประโยชน์และนำไปใช้ได้จริง" },
+          { id: 3, text: "3. เนื้อหาการใช้ AI ช่วยสืบค้นข้อมูล สรุปบทเรียน และใช้อย่างมีจริยธรรม" },
+          { id: 4, text: "4. เนื้อหาการใช้งานระบบฐานข้อมูลผู้เรียน (DOLE LD) ช่วยให้ตรวจสอบข้อมูลได้สะดวก" },
+          { id: 5, text: "5. กิจกรรมมีสัดส่วนการบรรยายและการฝึกปฏิบัติที่เหมาะสม" }
+        ]
+      },
+      {
+        title: "ด้านที่ 2: วิทยากร",
+        items: [
+          { id: 6, text: "6. วิทยากรมีความรู้ ความเชี่ยวชาญ และประสบการณ์ในเรื่องที่ถ่ายทอด" },
+          { id: 7, text: "7. เทคนิคการถ่ายทอดความรู้ การยกตัวอย่าง และลำดับขั้นตอนเข้าใจง่าย" },
+          { id: 8, text: "8. การเปิดโอกาสให้ผู้เข้าร่วมอบรมได้ซักถาม แลกเปลี่ยนเรียนรู้ และให้คำแนะนำ" }
+        ]
+      },
+      {
+        title: "ด้านที่ 3: สถานที่ ระยะเวลา และสิ่งอำนวยความสะดวก",
+        items: [
+          { id: 9, text: "9. สถานที่จัดอบรม (โรงเรียนมัธยมนครรังสิต) มีความสะอาด สะดวก และเหมาะสม" },
+          { id: 10, text: "10. ความพร้อมของระบบเสียง โปรเจกเตอร์ และสัญญาณอินเทอร์เน็ต" },
+          { id: 11, text: "11. ระยะเวลาที่ใช้ในการจัดอบรมและกำหนดการมีความเหมาะสม" },
+          { id: 12, text: "12. การจัดเตรียมเอกสาร/คู่มือการอบรม อาหารกลางวัน และอาหารว่าง" }
+        ]
+      },
+      {
+        title: "ด้านที่ 4: การนำความรู้ไปใช้ประโยชน์",
+        items: [
+          { id: 13, text: "13. ท่านมีความรู้ความเข้าใจด้านเทคโนโลยีดิจิทัลและ AI เพิ่มขึ้นหลังการอบรม" },
+          { id: 14, text: "14. ท่านสามารถนำทักษะที่ได้รับไปประยุกต์ใช้ในการเรียนและการค้นคว้าได้จริง" },
+          { id: 15, text: "15. ภาพรวมความพึงพอใจต่อการจัดโครงการในครั้งนี้" }
+        ]
+      }
+    ];
+
+    const container = document.getElementById("ratingContainer");
+    surveyGroups.forEach(group => {
+      const header = document.createElement("div");
+      header.className = "group-header";
+      header.textContent = group.title;
+      container.appendChild(header);
+
+      group.items.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "rating-item row align-items-center g-2";
+        let radios = "";
+        for (let score = 5; score >= 1; score--) {
+          const inputId = `item_${item.id}_${score}`;
+          radios += `
+            <div>
+              <input class="rating-input" type="radio" name="q${item.id}" id="${inputId}" value="${score}" required />
+              <label class="rating-label" for="${inputId}">${score}</label>
+            </div>`;
+        }
+        row.innerHTML = `
+          <div class="col-md-7">${item.text}</div>
+          <div class="col-md-5">
+            <div class="rating-options">${radios}</div>
+          </div>`;
+        container.appendChild(row);
+      });
+    });
+
+    document.getElementById("surveyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const ratings = [];
+      let sum = 0;
+      for (let i = 1; i <= 15; i++) {
+        const val = Number(document.querySelector(`input[name="q${i}"]:checked`).value);
+        ratings.push(val);
+        sum += val;
+      }
+
+      const payload = {
+        type: "survey",
+        gender: document.querySelector('input[name="gender"]:checked').value,
+        ageRange: document.querySelector('input[name="ageRange"]:checked').value,
+        education: document.querySelector('input[name="education"]:checked').value,
+        ratings: ratings,
+        average: Number((sum / 15).toFixed(2)),
+        impression: document.getElementById("impression").value.trim(),
+        suggestion: document.getElementById("suggestion").value.trim()
+      };
+
+      Swal.showLoading();
+      try {
+        if (SURVEY_API_URL) {
+          await fetch(SURVEY_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          const logs = JSON.parse(localStorage.getItem("ai_survey_2569_logs") || "[]");
+          logs.push({ ...payload, createdAt: new Date().toISOString() });
+          localStorage.setItem("ai_survey_2569_logs", JSON.stringify(logs));
+        }
+
+        Swal.fire({
+          icon: "success",
+          title: "ส่งแบบประเมินเรียบร้อยแล้ว",
+          html: `ขอขอบคุณสำหรับความคิดเห็นของท่านครับ<br/>คะแนนเฉลี่ยความพึงพอใจของคุณ: <strong>${payload.average} / 5.00</strong>`,
+          confirmButtonText: "ตกลง"
+        }).then(() => {
+          document.getElementById("surveyForm").reset();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      } catch (err) {
+        Swal.fire("เกิดข้อผิดพลาด", "ไม่สามารถส่งแบบประเมินได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง", "error");
+      }
+    });
+  </script>
+</body>
+</html>
