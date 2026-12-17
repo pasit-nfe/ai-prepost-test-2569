@@ -1,7 +1,7 @@
 // =========================================================================
 // ตั้งค่า URL ของ Google Apps Script Web App (หากยังไม่ได้ตั้งค่า ให้ปล่อยว่างไว้ ระบบจะใช้ localStorage ชั่วคราว)
 // =========================================================================
-const GAS_API_URL = ""; 
+const GAS_API_URL = "https://docs.google.com/spreadsheets/d/1bOzp5XMTvJvi57TgNZ-bVZb6j1ZwCq5XnjlQJcbEPaI/edit?gid=0#gid=0"; 
 const PASS_PERCENT = 80;
 const PASS_SCORE = 16; // 80% จาก 20 ข้อ
 
