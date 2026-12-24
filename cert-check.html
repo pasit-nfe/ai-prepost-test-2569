@@ -42,11 +42,11 @@
     <div class="card border-0 shadow-sm rounded-4 mb-4">
       <div class="card-body p-4">
         <h2 class="h6 fw-bold text-primary mb-3">
-          <i class="fa-solid fa-magnifying-glass me-2"></i>ค้นหาด้วยรหัสนักศึกษา
+          <i class="fa-solid fa-magnifying-glass me-2"></i>ค้นหาด้วยรหัสนักศึกษา หรือ ชื่อ-นามสกุล
         </h2>
         <form id="searchForm" class="row g-2">
           <div class="col-sm-8">
-            <input type="text" class="form-control form-control-lg rounded-3" id="searchStudentId" placeholder="กรอกรหัสนักศึกษา เช่น 5811111111111" required />
+            <input type="text" class="form-control form-control-lg rounded-3" id="searchStudentId" placeholder="กรอกรหัสนักศึกษา หรือ ชื่อ-นามสกุล" required />
           </div>
           <div class="col-sm-4 d-grid">
             <button type="submit" class="btn btn-primary btn-lg rounded-3 fw-semibold">
@@ -127,13 +127,13 @@
 
       Swal.showLoading();
       try {
-        const res = await fetch(`${GAS_API_URL}?action=getCertInfo&studentId=${encodeURIComponent(studentId)}`);
+        const res = await fetch(`${GAS_API_URL}?action=getCertInfo&keyword=${encodeURIComponent(studentId)}`);
         const data = await res.json();
         Swal.close();
 
         if (!data.found) {
           document.getElementById("resultCard").classList.add("d-none");
-          Swal.fire("ไม่พบข้อมูล", `ไม่พบรหัสนักศึกษา ${studentId} ในระบบคะแนนสอบ`, "info");
+          Swal.fire("ไม่พบข้อมูล", `ไม่พบข้อมูล "${studentId}" ในระบบ`, "info");
           return;
         }
 
@@ -171,7 +171,7 @@
 
       Swal.showLoading();
       try {
-        const res = await fetch(GAS_API_URL, {
+        const res = await (GAS_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
