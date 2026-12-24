@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ตรวจสอบรายชื่อรับเกียรติบัตร | โครงการทักษะดิจิทัลและ AI ภาคเรียนที่ 2/2569</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background: linear-gradient(180deg, #eef6ff 0%, #f8fbff 100%);
+      color: #1f2937;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, .btn, .badge {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+    }
+    .header-card {
+      background: linear-gradient(135deg, #1565c0 0%, #42a5f5 100%);
+      padding: 2rem 1.5rem;
+      border-radius: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4" style="max-width: 780px;">
+    <!-- Header -->
+    <div class="header-card text-center text-white mb-4 shadow-sm">
+      <div class="badge bg-light text-primary rounded-pill px-3 py-2 mb-2 fw-semibold">
+        <i class="fa-solid fa-certificate me-1"></i> สกร.ระดับอำเภอธัญบุรี จังหวัดปทุมธานี
+      </div>
+      <h1 class="h4 fw-bold mb-1">ตรวจสอบรายชื่อผู้ได้รับเกียรติบัตร</h1>
+      <p class="mb-1 fw-medium">โครงการเสริมสร้างทักษะเทคโนโลยีดิจิทัลและปัญญาประดิษฐ์ (AI)</p>
+      <small class="opacity-75">
+        ภาคเรียนที่ 2 ปีการศึกษา 2569 | วันที่ 20 ธันวาคม พ.ศ. 2569 ณ โรงเรียนมัธยมนครรังสิต
+      </small>
+    </div>
+
+    <!-- Search Card -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+      <div class="card-body p-4">
+        <h2 class="h6 fw-bold text-primary mb-3">
+          <i class="fa-solid fa-magnifying-glass me-2"></i>ค้นหาด้วยรหัสนักศึกษา
+        </h2>
+        <form id="searchForm" class="row g-2">
+          <div class="col-sm-8">
+            <input type="text" class="form-control form-control-lg rounded-3" id="searchStudentId" placeholder="กรอกรหัสนักศึกษา เช่น 5811111111111" required />
+          </div>
+          <div class="col-sm-4 d-grid">
+            <button type="submit" class="btn btn-primary btn-lg rounded-3 fw-semibold">
+              <i class="fa-solid fa-search me-1"></i> ตรวจสอบ
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Result & Edit Card -->
+    <div id="resultCard" class="card border-0 shadow-sm rounded-4 mb-4 d-none">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <h2 class="h5 fw-bold text-primary mb-0">
+            <i class="fa-solid fa-user-check me-2"></i>ข้อมูลผู้ได้รับเกียรติบัตร
+          </h2>
+          <span id="certStatusBadge" class="badge rounded-pill px-3 py-2">สถานะ</span>
+        </div>
+
+        <div class="alert alert-light border rounded-3 small mb-4">
+          <div><strong>รหัสนักศึกษา:</strong> <span id="showStudentId"></span></div>
+          <div><strong>คะแนนหลังเรียนสูงสุด:</strong> <span id="showPostScore"></span></div>
+        </div>
+
+        <form id="editForm">
+          <input type="hidden" id="editStudentId" />
+          <div class="mb-3">
+            <label for="editFullName" class="form-label fw-semibold">ชื่อ-นามสกุล (ตรวจสอบคำนำหน้าและการสะกดให้ถูกต้อง)</label>
+            <input type="text" class="form-control form-control-lg rounded-3" id="editFullName" required />
+          </div>
+          <div class="mb-4">
+            <label for="editCenter" class="form-label fw-semibold">ศูนย์การเรียน</label>
+            <select class="form-select form-select-lg rounded-3" id="editCenter" required>
+              <option value="ศกร.ระดับตำบลประชาธิปัตย์">ศกร.ระดับตำบลประชาธิปัตย์</option>
+              <option value="ศกร.ระดับตำบลบึงยี่โถ">ศกร.ระดับตำบลบึงยี่โถ</option>
+              <option value="ศกร.ระดับตำบลรังสิต">ศกร.ระดับตำบลรังสิต</option>
+              <option value="ศกร.ระดับตำบลลำผักกูด">ศกร.ระดับตำบลลำผักกูด</option>
+              <option value="ศกร.ระดับตำบลบึงสนั่น">ศกร.ระดับตำบลบึงสนั่น</option>
+              <option value="ศกร.ระดับตำบลบึงน้ำรักษ์">ศกร.ระดับตำบลบึงน้ำรักษ์</option>
+              <option value="ศรช.ห้องสมุดประชาชน (กลุ่มครูน้ำ)">ศรช.ห้องสมุดประชาชน (กลุ่มครูน้ำ)</option>
+              <option value="หมู่บ้านอยู่เจริญ">หมู่บ้านอยู่เจริญ</option>
+              <option value="ศรช.ห้องสมุดประชาชน ม.ต้น (ครูตั้ม/ครูเวย์)">ศรช.ห้องสมุดประชาชน ม.ต้น (ครูตั้ม/ครูเวย์)</option>
+              <option value="ศรช.ห้องสมุดประชาชน ม.ปลาย (ครูชมพู่)">ศรช.ห้องสมุดประชาชน ม.ปลาย (ครูชมพู่)</option>
+              <option value="ศรช.คลองขวาง">ศรช.คลองขวาง</option>
+            </select>
+          </div>
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-success btn-lg rounded-pill fw-semibold">
+              <i class="fa-solid fa-floppy-disk me-2"></i>บันทึกการแก้ไขข้อมูล
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="text-center mt-3">
+      <a href="index.html" class="text-decoration-none small text-secondary">
+        <i class="fa-solid fa-arrow-left me-1"></i> กลับไปหน้าหลัก
+      </a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    // นำ URL เว็บแอป Google Apps Script (ลงท้ายด้วย /exec) ตัวเดียวกับ app.js มาวางที่นี่
+    const GAS_API_URL = "";
+
+    document.getElementById("searchForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const studentId = document.getElementById("searchStudentId").value.trim();
+      if (!studentId) return;
+
+      if (!GAS_API_URL) {
+        Swal.fire("ยังไม่ได้เชื่อมต่อระบบ", "กรุณาใส่ URL ของ Google Apps Script ในตัวแปร GAS_API_URL", "warning");
+        return;
+      }
+
+      Swal.showLoading();
+      try {
+        const res = await fetch(`${GAS_API_URL}?action=getCertInfo&studentId=${encodeURIComponent(studentId)}`);
+        const data = await res.json();
+        Swal.close();
+
+        if (!data.found) {
+          document.getElementById("resultCard").classList.add("d-none");
+          Swal.fire("ไม่พบข้อมูล", `ไม่พบรหัสนักศึกษา ${studentId} ในระบบคะแนนสอบ`, "info");
+          return;
+        }
+
+        document.getElementById("showStudentId").textContent = data.studentId;
+        document.getElementById("editStudentId").value = data.studentId;
+        document.getElementById("editFullName").value = data.fullName || "";
+        document.getElementById("editCenter").value = data.learningCenter || "";
+        document.getElementById("showPostScore").textContent = data.postScore !== null
+          ? `${data.postScore} / 20 คะแนน`
+          : "ยังไม่ได้ทำแบบทดสอบหลังเรียน";
+
+        const badge = document.getElementById("certStatusBadge");
+        if (data.passed) {
+          badge.className = "badge bg-success rounded-pill px-3 py-2";
+          badge.innerHTML = `<i class="fa-solid fa-award me-1"></i>ผ่านเกณฑ์ (มีสิทธิ์รับเกียรติบัตร)`;
+        } else {
+          badge.className = "badge bg-danger rounded-pill px-3 py-2";
+          badge.innerHTML = `<i class="fa-solid fa-circle-xmark me-1"></i>ยังไม่ผ่านเกณฑ์ 80%`;
+        }
+
+        document.getElementById("resultCard").classList.remove("d-none");
+      } catch (err) {
+        Swal.fire("เกิดข้อผิดพลาด", "ไม่สามารถเชื่อมต่อฐานข้อมูลได้ในขณะนี้", "error");
+      }
+    });
+
+    document.getElementById("editForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        type: "updateCertInfo",
+        studentId: document.getElementById("editStudentId").value.trim(),
+        fullName: document.getElementById("editFullName").value.trim(),
+        learningCenter: document.getElementById("editCenter").value
+      };
+
+      Swal.showLoading();
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (result.status === "success") {
+          Swal.fire("บันทึกสำเร็จ", "อัปเดตข้อมูลสำหรับออกเกียรติบัตรเรียบร้อยแล้วครับ", "success");
+        } else {
+          Swal.fire("ไม่สำเร็จ", result.message || "ไม่สามารถบันทึกข้อมูลได้", "error");
+        }
+      } catch (err) {
+        Swal.fire("เกิดข้อผิดพลาด", "ไม่สามารถบันทึกข้อมูลได้ในขณะนี้", "error");
+      }
+    });
+  </script>
+</body>
+</html>
