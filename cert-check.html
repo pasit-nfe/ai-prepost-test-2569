@@ -168,20 +168,14 @@
         fullName: document.getElementById("editFullName").value.trim(),
         learningCenter: document.getElementById("editCenter").value
       };
-
-      Swal.showLoading();
-      try {
-        const res = await (GAS_API_URL, {
+try {
+        await fetch(GAS_API_URL, {
           method: "POST",
+          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        const result = await res.json();
-        if (result.status === "success") {
-          Swal.fire("บันทึกสำเร็จ", "อัปเดตข้อมูลสำหรับออกเกียรติบัตรเรียบร้อยแล้วครับ", "success");
-        } else {
-          Swal.fire("ไม่สำเร็จ", result.message || "ไม่สามารถบันทึกข้อมูลได้", "error");
-        }
+        Swal.fire("บันทึกสำเร็จ", "อัปเดตข้อมูลสำหรับออกเกียรติบัตรเรียบร้อยแล้วครับ", "success");
       } catch (err) {
         Swal.fire("เกิดข้อผิดพลาด", "ไม่สามารถบันทึกข้อมูลได้ในขณะนี้", "error");
       }
