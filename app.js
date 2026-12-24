@@ -163,8 +163,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   });
 
-  document.getElementById("btnStartPre").addEventListener("click", () => renderQuiz("pre"));
-  document.getElementById("btnStartPost").addEventListener("click", () => renderQuiz("post"));
+  // ปิดไม่ให้กดเข้าทำแบบทดสอบก่อนเรียน
+document.getElementById("btnStartPre").addEventListener("click", () => {
+  Swal.fire({
+    icon: "info",
+    title: "ปิดรับคำตอบแล้ว",
+    text: "หมดเวลาทำแบบทดสอบก่อนเรียนแล้วครับ",
+    confirmButtonText: "รับทราบ"
+  });
+});
+
+// ปิดไม่ให้กดเข้าทำแบบทดสอบหลังเรียน
+document.getElementById("btnStartPost").addEventListener("click", () => {
+  Swal.fire({
+    icon: "warning",
+    title: "หมดเวลาทำแบบทดสอบ",
+    text: "หมดเวลาทำแบบทดสอบหลังเรียนแล้วครับ",
+    confirmButtonText: "รับทราบ"
+  });
+});
 
   document.getElementById("btnBackHome").addEventListener("click", () => {
     document.getElementById("quizSection").classList.add("d-none");
